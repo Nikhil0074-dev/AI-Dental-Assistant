@@ -1,4 +1,4 @@
-# 🤖 AI Voice Dental Assistant
+#  AI Voice Dental Assistant
 
 A full-stack AI-powered voice assistant for dental clinics built with Next.js, PostgreSQL (via Prisma), and AI integrations.
 
@@ -6,16 +6,16 @@ A full-stack AI-powered voice assistant for dental clinics built with Next.js, P
 ![Next.js](https://img.shields.io/badge/Next.js-14-green)
 ![License](https://img.shields.io/badge/License-MIT-yellow)
 
-## ✨ Features
+##  Features
 
-- 🎙 **Voice Call Handling** - AI-powered voice assistant that handles patient calls 24/7
-- 📅 **Smart Appointment Booking** - Automatically checks availability and books appointments
-- 🗂 **Patient Management** - Full patient database with history tracking
-- 💬 **FAQ Answering** - Instant answers to common dental questions
-- 🧠 **AI Intelligence** - Uses GPT-4 for natural conversations
-- 📱 **SMS Notifications** - Send appointment confirmations via Twilio
+-  **Voice Call Handling** - AI-powered voice assistant that handles patient calls 24/7
+-  **Smart Appointment Booking** - Automatically checks availability and books appointments
+-  **Patient Management** - Full patient database with history tracking
+-  **FAQ Answering** - Instant answers to common dental questions
+-  **AI Intelligence** - Uses GPT-4 for natural conversations
+-  **SMS Notifications** - Send appointment confirmations via Twilio
 
-## 🚀 Quick Start
+##  Quick Start
 
 ### Prerequisites
 
@@ -69,7 +69,7 @@ TWILIO_PHONE_NUMBER=+1...
 ELEVENLABS_API_KEY=...
 ```
 
-## 📁 Project Structure
+##  Project Structure
 
 ```
 ai-dental-assistant/
@@ -92,7 +92,7 @@ ai-dental-assistant/
 └── utils/                # Helper functions
 ```
 
-## 🛠 Available Scripts
+##  Available Scripts
 
 ```
 bash
@@ -103,7 +103,7 @@ npm run db:studio    # Open Prisma Studio
 npm run db:seed      # Seed database with sample data
 ```
 
-## 📊 API Endpoints
+##  API Endpoints
 
 | Endpoint | Method | Description |
 |----------|--------|-------------|
@@ -116,7 +116,7 @@ npm run db:seed      # Seed database with sample data
 | `/api/voice` | POST | Twilio webhook |
 | `/api/ai` | POST | AI processing |
 
-## 🧠 AI Intent Detection
+##  AI Intent Detection
 
 The assistant detects these intents:
 - `book_appointment` - Schedule new appointment
@@ -129,7 +129,7 @@ The assistant detects these intents:
 - `emergency` - Emergency dental help
 - `transfer_human` - Transfer to staff
 
-## 🔐 Security
+##  Security
 
 - Environment variables for all secrets
 - Input validation with Zod
@@ -137,7 +137,7 @@ The assistant detects these intents:
 - CORS configuration
 - Webhook signature verification (Twilio)
 
-## 📈 Deployment
+##  Deployment
 
 ### Vercel (Recommended)
 
@@ -157,25 +157,10 @@ vercel
 3. Configure OpenAI API key
 4. Set up ElevenLabs for custom voice
 
-## 🤝 Contributing
+##  Contributing
 
 1. Fork the repository
 2. Create a feature branch
 3. Make your changes
 4. Submit a pull request
 
-## 📄 License
-
-MIT License - see [LICENSE](LICENSE) for details.
-
-## 🙏 Acknowledgments
-
-- [Next.js](https://nextjs.org)
-- [Prisma](https://prisma.io)
-- [OpenAI](https://openai.com)
-- [Twilio](https://twilio.com)
-- [TailwindCSS](https://tailwindcss.com)
-
----
-
-Built with ❤️ for dental clinics everywhere.
