@@ -1,0 +1,82 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = "file:./dev.db"
+}
+
+// Models
+model Patient {
+  id           String   @id @default(uuid())
+  fullName     String   @map("full_name")
+  phoneNumber  String   @unique @map("phone_number")
+  email        String?
+  dateOfBirth  DateTime? @map("date_of_birth")
+  createdAt    DateTime @default(now()) @map("created_at")
+  updatedAt    DateTime @updatedAt @map("updated_at")
+
+  appointments Appointment[]
+  callLogs     CallLog[]
+
+  @@map("patients")
+}
+
+model Dentist {
+  id                   String   @id @default(uuid())
+  name                 String
+  specialization       String?
+  availabilitySchedule String?  @map("availability_schedule")
+  createdAt            DateTime @default(now()) @map("created_at")
+
+  appointments Appointment[]
+
+  @@map("dentists")
+}
+
+model Appointment {
+  id              String   @id @default(uuid())
+  patientId       String   @map("patient_id")
+  dentistId       String   @map("dentist_id")
+  appointmentDate DateTime @map("appointment_date")
+  status          String   @default("scheduled")
+  notes           String?
+  createdAt       DateTime @default(now()) @map("created_at")
+  updatedAt       DateTime @updatedAt @map("updated_at")
+
+  patient  Patient   @relation(fields: [patientId], references: [id])
+  dentist  Dentist   @relation(fields: [dentistId], references: [id])
+
+  @@index([patientId])
+  @@index([dentistId])
+  @@index([appointmentDate])
+  @@map("appointments")
+}
+
+model CallLog {
+  id          String   @id @default(uuid())
+  patientId   String?  @map("patient_id")
+  callSid     String?  @map("call_sid")
+  transcript  String?
+  intent      String?
+  actionTaken String?  @map("action_taken")
+  duration    Int?
+  createdAt   DateTime @default(now()) @map("created_at")
+
+  patient Patient? @relation(fields: [patientId], references: [id])
+
+  @@index([patientId])
+  @@index([createdAt])
+  @@map("call_logs")
+}
+
+model ClinicSettings {
+  id        String   @id @default(uuid())
+  key       String   @unique
+  value     String
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@map("clinic_settings")
+}
